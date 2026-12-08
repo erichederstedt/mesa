@@ -343,12 +343,13 @@ cleanup:
 
       void *frame = NULL;
       zgfx_swapchain_result acquired = swapchain_acquire(swapchain, &frame);
+      while (acquired == ZGFX_SWAPCHAIN_NOT_READY)
+      {
+         usleep(10);
+         acquired = swapchain_acquire(swapchain, &frame);
+      }
       if (acquired == ZGFX_SWAPCHAIN_ERROR) {
          break;
-      }
-      if (acquired == ZGFX_SWAPCHAIN_NOT_READY) {
-         usleep(1000);
-         continue;
       }
 
       zgfx_swapchain_info info = swapchain_get_info(swapchain);
